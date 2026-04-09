@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://c1xj3twi0bi07"]
+
+[ext_resource type="Script" uid="uid://elq72pro0a18" path="res://scripts/countdown_timer.gd" id="1_d7c0i"]
+
+[node name="CountdownTimer" type="Label" unique_id=261355203]
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 88.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 64
+text = "14:59"
+horizontal_alignment = 1
+script = ExtResource("1_d7c0i")
+minutes = 10
+
+[node name="Timer" type="Timer" parent="." unique_id=498800019]
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

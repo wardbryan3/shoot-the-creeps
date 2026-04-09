@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://bmymrpfrxlppq"]
+
+[ext_resource type="Script" uid="uid://bbdxrlkpdti54" path="res://scenes/main.gd" id="1_0wfyh"]
+[ext_resource type="PackedScene" uid="uid://cy1kja7vie5by" path="res://scenes/player.tscn" id="1_o5qli"]
+[ext_resource type="Texture2D" uid="uid://ddhx6grx3arr0" path="res://sprites/Space Bg 1.png" id="3_sugp2"]
+[ext_resource type="PackedScene" uid="uid://c1xj3twi0bi07" path="res://scenes/countdown_timer.tscn" id="4_jyhfs"]
+
+[node name="Main" type="Node" unique_id=407547758]
+script = ExtResource("1_0wfyh")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=214729758]
+
+[node name="CountdownTimer" parent="CanvasLayer" unique_id=261355203 instance=ExtResource("4_jyhfs")]
+size_flags_horizontal = 2
+size_flags_vertical = 1
+vertical_alignment = 1
+
+[node name="Parallax2D" type="Parallax2D" parent="." unique_id=907090361]
+repeat_size = Vector2(576, 1024)
+repeat_times = 10
+
+[node name="TextureRect" type="TextureRect" parent="Parallax2D" unique_id=287638565]
+modulate = Color(0.16102329, 0.16102329, 0.37064162, 1)
+offset_right = 576.0
+offset_bottom = 1024.0
+texture = ExtResource("3_sugp2")
+stretch_mode = 1
+
+[node name="Player" parent="." unique_id=528135865 instance=ExtResource("1_o5qli")]
+show_attack_cone = false

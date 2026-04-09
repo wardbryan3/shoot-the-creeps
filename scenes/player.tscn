@@ -1,0 +1,113 @@
+[gd_scene format=3 uid="uid://cy1kja7vie5by"]
+
+[ext_resource type="Script" uid="uid://bdoymcya1qtos" path="res://scripts/player.gd" id="1_y4r1p"]
+[ext_resource type="Texture2D" uid="uid://8vuc3gxs8hnp" path="res://sprites/Ethan/walk_down/Pokemon_HeartGold_Ethan_walk_down_1.png" id="2_d2wvv"]
+[ext_resource type="Texture2D" uid="uid://b1orvqppeh23i" path="res://sprites/Ethan/walk_down/Pokemon_HeartGold_Ethan_walk_down_2.png" id="3_3v2ag"]
+[ext_resource type="Texture2D" uid="uid://cxxo0q5rpkv5s" path="res://sprites/Ethan/walk_down/Pokemon_HeartGold_Ethan_walk_down_3.png" id="4_jej6c"]
+[ext_resource type="Texture2D" uid="uid://caw7qqiv0d5f7" path="res://sprites/Ethan/walk_sideways/Pokemon_HeartGold_Ethan_walk_sideways_1.png" id="5_f1ej7"]
+[ext_resource type="Texture2D" uid="uid://bumek17rw5vvm" path="res://sprites/Ethan/walk_sideways/Pokemon_HeartGold_Ethan_walk_sideways_2.png" id="6_oprun"]
+[ext_resource type="Texture2D" uid="uid://cip1vu0gtww7b" path="res://sprites/Ethan/walk_sideways/Pokemon_HeartGold_Ethan_walk_sideways_3.png" id="7_a8ls1"]
+[ext_resource type="Texture2D" uid="uid://cau0boxjomwmy" path="res://sprites/Ethan/walk_up/Pokemon_HeartGold_Ethan_walk_down_1.png" id="8_qfm1y"]
+[ext_resource type="Texture2D" uid="uid://cqix88ooi4mmw" path="res://sprites/Ethan/walk_up/Pokemon_HeartGold_Ethan_walk_down_2.png" id="9_fulsm"]
+[ext_resource type="Texture2D" uid="uid://dnjf0vawyioxr" path="res://sprites/Ethan/walk_up/Pokemon_HeartGold_Ethan_walk_down_3.png" id="10_4r5pv"]
+[ext_resource type="PackedScene" uid="uid://mc23ca2c840w" path="res://spawner.tscn" id="11_d2wvv"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_u8vuu"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_3v2ag")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_jej6c")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_d2wvv")
+}],
+"loop": true,
+"name": &"walk_down",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_f1ej7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_oprun")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_a8ls1")
+}],
+"loop": true,
+"name": &"walk_sideways",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_qfm1y")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_fulsm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_4r5pv")
+}],
+"loop": true,
+"name": &"walk_up",
+"speed": 10.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_u8vuu"]
+radius = 13.805799
+
+[sub_resource type="Animation" id="Animation_u8vuu"]
+resource_name = "walk sideways"
+length = 0.001
+
+[sub_resource type="Animation" id="Animation_3vyb7"]
+resource_name = "walk_down"
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_3vyb7"]
+_data = {
+&"walk sideways": SubResource("Animation_u8vuu"),
+&"walk_down": SubResource("Animation_3vyb7")
+}
+
+[node name="Player" type="CharacterBody2D" unique_id=528135865 groups=["player"]]
+texture_filter = 1
+scale = Vector2(5, 5)
+motion_mode = 1
+script = ExtResource("1_y4r1p")
+cone_color = Color(1, 0, 0, 0.5764706)
+max_hp_stat = 50.0
+metadata/_edit_group_ = true
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1954732880]
+scale = Vector2(0.99999994, 0.99999994)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=728362422]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_u8vuu")
+animation = &"walk_up"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1078870860 groups=["player"]]
+shape = SubResource("CircleShape2D_u8vuu")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=549553672]
+unique_name_in_owner = true
+libraries/ = SubResource("AnimationLibrary_3vyb7")
+
+[node name="Spawner" parent="." unique_id=1733054426 instance=ExtResource("11_d2wvv")]
+number_of_mobs = 20
+
+[node name="AttackTimer" type="Timer" parent="." unique_id=1534414856]
+wait_time = 0.3
+one_shot = true
+
+[node name="hpBar" type="ProgressBar" parent="." unique_id=1491627044]
+unique_name_in_owner = true
+offset_left = -10.200001
+offset_top = 13.999999
+offset_right = 10.599998
+offset_bottom = 18.0
+show_percentage = false
