@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="StatUpgrade" format=3 uid="uid://cxgid2nqhvj2b"]
+
+[ext_resource type="Script" uid="uid://b5elnwslsfnan" path="res://upgrades/stat_upgrade.gd" id="1_l5ods"]
+
+[resource]
+script = ExtResource("1_l5ods")
+stat = 3
+flat_increase = 50.0
+id = "Grabber"
+display_name = "Grabber"
+description = "Increases pickup range by 50."
+max_level = 5
+metadata/_custom_type_script = "uid://b5elnwslsfnan"

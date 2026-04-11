@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="StatUpgrade" format=3 uid="uid://d0dytm5f6tsjy"]
+
+[ext_resource type="Script" uid="uid://b5elnwslsfnan" path="res://upgrades/stat_upgrade.gd" id="1_u78al"]
+
+[resource]
+script = ExtResource("1_u78al")
+stat = 2
+percent_increase = 0.1
+id = "speed_boost"
+display_name = "Sonic"
+description = "Permanently increase speed by 10%."
+max_level = 10
+metadata/_custom_type_script = "uid://b5elnwslsfnan"

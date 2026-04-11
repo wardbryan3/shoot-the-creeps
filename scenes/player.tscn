@@ -10,7 +10,10 @@
 [ext_resource type="Texture2D" uid="uid://cau0boxjomwmy" path="res://sprites/Ethan/walk_up/Pokemon_HeartGold_Ethan_walk_down_1.png" id="8_qfm1y"]
 [ext_resource type="Texture2D" uid="uid://cqix88ooi4mmw" path="res://sprites/Ethan/walk_up/Pokemon_HeartGold_Ethan_walk_down_2.png" id="9_fulsm"]
 [ext_resource type="Texture2D" uid="uid://dnjf0vawyioxr" path="res://sprites/Ethan/walk_up/Pokemon_HeartGold_Ethan_walk_down_3.png" id="10_4r5pv"]
-[ext_resource type="PackedScene" uid="uid://mc23ca2c840w" path="res://spawner.tscn" id="11_d2wvv"]
+[ext_resource type="PackedScene" uid="uid://mc23ca2c840w" path="res://scenes/spawner.tscn" id="11_d2wvv"]
+[ext_resource type="PackedScene" uid="uid://i0wikic74upj" path="res://scenes/stats_component.tscn" id="12_3v2ag"]
+[ext_resource type="AudioStream" uid="uid://bhjrb5i4l60q2" path="res://Sounds/sfx/Whoosh.wav" id="13_jej6c"]
+[ext_resource type="Texture2D" uid="uid://j3g676rob6d2" path="res://sprites/basic_attack/SpriteSheetArc.png" id="14_f1ej7"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_u8vuu"]
 animations = [{
@@ -60,18 +63,55 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_u8vuu"]
 radius = 13.805799
 
-[sub_resource type="Animation" id="Animation_u8vuu"]
-resource_name = "walk sideways"
-length = 0.001
+[sub_resource type="AtlasTexture" id="AtlasTexture_oprun"]
+atlas = ExtResource("14_f1ej7")
+region = Rect2(0, 0, 38, 34)
 
-[sub_resource type="Animation" id="Animation_3vyb7"]
-resource_name = "walk_down"
+[sub_resource type="AtlasTexture" id="AtlasTexture_a8ls1"]
+atlas = ExtResource("14_f1ej7")
+region = Rect2(38, 0, 38, 34)
 
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_3vyb7"]
-_data = {
-&"walk sideways": SubResource("Animation_u8vuu"),
-&"walk_down": SubResource("Animation_3vyb7")
-}
+[sub_resource type="AtlasTexture" id="AtlasTexture_qfm1y"]
+atlas = ExtResource("14_f1ej7")
+region = Rect2(76, 0, 38, 34)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fulsm"]
+atlas = ExtResource("14_f1ej7")
+region = Rect2(114, 0, 38, 34)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4r5pv"]
+atlas = ExtResource("14_f1ej7")
+region = Rect2(152, 0, 38, 34)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_60mlk"]
+atlas = ExtResource("14_f1ej7")
+region = Rect2(190, 0, 38, 34)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_jej6c"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oprun")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a8ls1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qfm1y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fulsm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4r5pv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_60mlk")
+}],
+"loop": false,
+"name": &"default",
+"speed": 15.0
+}]
 
 [node name="Player" type="CharacterBody2D" unique_id=528135865 groups=["player"]]
 texture_filter = 1
@@ -79,7 +119,6 @@ scale = Vector2(5, 5)
 motion_mode = 1
 script = ExtResource("1_y4r1p")
 cone_color = Color(1, 0, 0, 0.5764706)
-max_hp_stat = 50.0
 metadata/_edit_group_ = true
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1954732880]
@@ -93,21 +132,24 @@ animation = &"walk_up"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1078870860 groups=["player"]]
 shape = SubResource("CircleShape2D_u8vuu")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=549553672]
-unique_name_in_owner = true
-libraries/ = SubResource("AnimationLibrary_3vyb7")
-
 [node name="Spawner" parent="." unique_id=1733054426 instance=ExtResource("11_d2wvv")]
+unique_name_in_owner = true
 number_of_mobs = 20
 
 [node name="AttackTimer" type="Timer" parent="." unique_id=1534414856]
-wait_time = 0.3
+wait_time = 0.5
 one_shot = true
 
-[node name="hpBar" type="ProgressBar" parent="." unique_id=1491627044]
+[node name="StatsComponent" parent="." unique_id=1865009093 instance=ExtResource("12_3v2ag")]
 unique_name_in_owner = true
-offset_left = -10.200001
-offset_top = 13.999999
-offset_right = 10.599998
-offset_bottom = 18.0
-show_percentage = false
+process_mode = 3
+base_pickup_range = 200.0
+
+[node name="AttackAudio" type="AudioStreamPlayer2D" parent="." unique_id=443063244]
+unique_name_in_owner = true
+stream = ExtResource("13_jej6c")
+volume_db = 12.636
+
+[node name="AttackAnimation" type="AnimatedSprite2D" parent="." unique_id=1851707249]
+unique_name_in_owner = true
+sprite_frames = SubResource("SpriteFrames_jej6c")

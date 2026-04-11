@@ -1,33 +1,39 @@
 extends CharacterBody2D
 
-@onready var animation_player: AnimationPlayer = %AnimationPlayer
+@onready var attack_audio: AudioStreamPlayer2D = %AttackAudio
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 @onready var attack_timer: Timer = $AttackTimer
-@onready var hp_bar: ProgressBar = %hpBar
+@onready var needed_xp: int = 10
+@onready var current_xp: int = 0
+@onready var stats: StatsComponent = $StatsComponent
+@onready var attack_animation: AnimatedSprite2D = %AttackAnimation
 
-var facing_direction: Vector2 = Vector2.DOWN
-const COLLISION_RADIUS_DISTANCE: int = 150
+@onready var current_level: int = 1
 
 @export_category("Debug")
 @export var show_attack_cone := true
 @export var cone_color := Color(1, 0, 0, 0.3)   # semi-transparent red
 
-@export_category("Stats")
-@export var speed: float = 300.0
-@export var max_hp_stat: float = 250
-@onready var current_hp = max_hp_stat
-@export var attack_stat: float = 10
-@export var attack_range: float = 200 + COLLISION_RADIUS_DISTANCE
-@export var defense_stat: float = 10
-@export var range_stat: float = 10
+
+const COLLISION_RADIUS_DISTANCE: int = 150
+var facing_direction: Vector2 = Vector2.UP
 
 
 
 signal dead
+signal leveled_up
+signal xp_changed(current_xp, needed_xp)
+
 
 func _ready() -> void:
-	hp_bar.max_value = max_hp_stat
-	hp_bar.modulate = Color.RED
+
+	
+	current_xp = 0
+	
+	attack_animation.animation_finished.connect(_on_attack_animation_finished)
+	attack_animation.visible = false
+	
+	stats.death.connect(_on_player_death)
 	
 	if show_attack_cone:
 		set_process(true)
@@ -45,15 +51,15 @@ func _physics_process(delta: float) -> void:
 	
 	# Horizontal movement / deceleration
 	if x_direction != 0:
-		velocity.x = x_direction * speed
+		velocity.x = x_direction * stats.get_speed()
 	else:
-		velocity.x = move_toward(velocity.x, 0, speed)
+		velocity.x = move_toward(velocity.x, 0, stats.get_speed())
 	
 	# Vertical movement / deceleration
 	if y_direction != 0:
-		velocity.y = y_direction * speed
+		velocity.y = y_direction * stats.get_speed()
 	else:
-		velocity.y = move_toward(velocity.y, 0, speed)
+		velocity.y = move_toward(velocity.y, 0, stats.get_speed())
 		
 	# Facing direction detection
 	var input_direction = Vector2(x_direction,y_direction)
@@ -78,18 +84,33 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 #endregion
 #region Attacking
-	if Input.is_action_just_released("attack1"):
+	if Input.is_action_pressed("attack1"):
 		if $AttackTimer.is_stopped():
 			attack1()
 			$AttackTimer.start()
 #endregion
-#region hp
-	hp_bar.value = current_hp
+#region checks/ updates
+	attract_pickups(delta)
+	if current_xp >= needed_xp:
+		level_up()
 #endregion
 		
 func attack1():
-	print("Attacking")
-	var cone_dot_threshold: float = 0.7 # cos(45deg) ~ 0.707; higher = narrower cone
+	#print("Attacking")
+	attack_audio.play()
+	
+	# --- Attack animation (sprite faces down by default) ---
+	var attack_offset = 32
+	
+	var attack_pos = facing_direction * attack_offset
+	attack_animation.position = attack_pos
+	# Adjust rotation because sprite faces down (south) by default
+	attack_animation.rotation = facing_direction.angle() - (PI / 2.0)
+	attack_animation.visible = true
+	attack_animation.play("default")  # or your animation name
+	
+	
+	var cone_dot_threshold: float = 0.8 # cos(45deg) ~ 0.707; higher = narrower cone
 	
 	# Determine current facing direction 
 	var current_facing = facing_direction
@@ -97,7 +118,6 @@ func attack1():
 	
 	
 	var mobs = get_tree().get_nodes_in_group("mob")
-	var best_mob = null
 	var best_distance = INF
 	
 	for mob in mobs:
@@ -105,42 +125,59 @@ func attack1():
 			continue
 		var to_mob = mob.global_position - global_position
 		var distance = to_mob.length()
-		if distance > attack_range:
+		if distance > stats.get_attack_range():
 			continue
 		
 		# Check if mob is in front (dot product with facing direction)
 		var direction_to_mob = to_mob.normalized()
 		var dot = current_facing.dot(direction_to_mob)
 		if dot >= cone_dot_threshold:
-			#in front (consider for closest)
+			# In Front take damage
 			if distance < best_distance:
 				best_distance = distance
-				best_mob = mob
+				mob.take_damage(stats.get_attack_damage())
 	
-	if best_mob:
-		var actual_distance = global_position.distance_to(best_mob.global_position)
-		print("Attacking enemy at distance: ", actual_distance)
-		best_mob.take_damage(attack_stat)
-	else:
-		print("No enemy in front within range")
+func attract_pickups(delta):
 	
+	var pickups = get_tree().get_nodes_in_group("pickups")
+	var distance_and_speed = stats.get_pickup_range()
+	for pickup in pickups:
+		print("pickup in range")
+		if pickup.global_position.distance_to(global_position) <= distance_and_speed:
+			var direction = (global_position - pickup.global_position).normalized()
+			pickup.global_position += direction * distance_and_speed * delta
+
+
+func _on_attack_animation_finished():
+	attack_animation.visible = false
+
 func take_damage(damage):
-	var damage_to_take = damage - defense_stat
-	if damage_to_take <= 0:
-		damage_to_take = 1
-	current_hp -= damage_to_take
-	print("Player current hp: ", str(current_hp))
-	if current_hp <= 0:
-		queue_free()
-		dead.emit()
-		
+	stats.take_damage(damage)
+	
+func level_up():
+	current_xp = current_xp - needed_xp
+	var last_needed_xp = needed_xp
+	needed_xp = last_needed_xp * 1.5
+	xp_changed.emit(current_xp, needed_xp)
+	#print("gained level")
+	leveled_up.emit()
+
+func gain_xp(xp):
+	current_xp += xp
+	xp_changed.emit(current_xp, needed_xp)
+	#print("gained xp: " + str(current_xp))
+	
+func _on_player_death():
+	queue_free()
+	dead.emit()
+	
 func _draw():
 	if not show_attack_cone:
 		return
 	
 
-	var effective_range = attack_range - (COLLISION_RADIUS_DISTANCE * 2)
-	var cone_dot_threshold := 0.7
+	var effective_range = stats.get_attack_range() - (COLLISION_RADIUS_DISTANCE * 2)
+	var cone_dot_threshold := 0.8
 	var half_angle_rad := acos(cone_dot_threshold)
 	
 	# Get facing direction

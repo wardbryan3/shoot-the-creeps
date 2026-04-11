@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://mc23ca2c840w"]
+
+[ext_resource type="Script" uid="uid://dj3ul4cu0wips" path="res://scripts/spawner.gd" id="1_ttk4a"]
+[ext_resource type="PackedScene" uid="uid://bhv08x6mcvqy4" path="res://scenes/mob.tscn" id="2_mcln3"]
+
+[sub_resource type="Curve2D" id="Curve2D_ttk4a"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -384, -256, 0, 0, 0, 0, 320, -256, 0, 0, 0, 0, 320, 256, 0, 0, 0, 0, -384, 256, 0, 0, 0, 0, -384, -256)
+}
+point_count = 5
+
+[node name="Spawner" type="Marker2D" unique_id=1733054426]
+script = ExtResource("1_ttk4a")
+to_spawn = ExtResource("2_mcln3")
+metadata/_edit_group_ = true
+
+[node name="Path2D" type="Path2D" parent="." unique_id=551659845]
+curve = SubResource("Curve2D_ttk4a")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="Path2D" unique_id=675736395]
+unique_name_in_owner = true
+position = Vector2(-67.09086, 256)
+rotation = 3.1415927
+progress = 1603.0903
+
+[node name="SpawnTimer" type="Timer" parent="." unique_id=1934632276]
+unique_name_in_owner = true
+wait_time = 0.2
+autostart = true
+
+[connection signal="timeout" from="SpawnTimer" to="." method="_on_spawn_timer_timeout"]

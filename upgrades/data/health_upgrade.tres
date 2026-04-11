@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="StatUpgrade" format=3 uid="uid://dofmfuixqbk2r"]
+
+[ext_resource type="Script" uid="uid://b5elnwslsfnan" path="res://upgrades/stat_upgrade.gd" id="1_leey6"]
+
+[resource]
+script = ExtResource("1_leey6")
+stat = 0
+flat_increase = 50.0
+id = "health_increase"
+display_name = "Glory"
+description = "Permanently increases health by 50 and fully heal.."
+max_level = 10
+metadata/_custom_type_script = "uid://b5elnwslsfnan"

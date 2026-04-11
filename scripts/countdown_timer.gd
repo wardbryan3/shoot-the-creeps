@@ -10,7 +10,7 @@ extends Label
 
 @export_category("Options")
 @export var show_zeroes: bool
-@export var end_of_game_text: String = "Game Over"
+@export var end_of_game_text: String = "You Win"
 
 signal countdown_complete
 

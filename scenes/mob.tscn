@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://bhv08x6mcvqy4"]
+
+[ext_resource type="Texture2D" uid="uid://b5ev8ectw6bbt" path="res://sprites/Haunter/Haunter3.png" id="1_dy6sc"]
+[ext_resource type="Script" uid="uid://o0nfen4v5jph" path="res://scripts/mob.gd" id="1_nokgg"]
+[ext_resource type="PackedScene" uid="uid://6lhl45e8vywu" path="res://scenes/xp_area_2d.tscn" id="2_d4cuo"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_nokgg"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_dy6sc")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ubaqv"]
+radius = 7.0
+
+[node name="Mob" type="CharacterBody2D" unique_id=1721301516 groups=["mob"]]
+texture_filter = 1
+motion_mode = 1
+script = ExtResource("1_nokgg")
+xpScene = ExtResource("2_d4cuo")
+metadata/_edit_group_ = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=511322213]
+sprite_frames = SubResource("SpriteFrames_nokgg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=641776387 groups=["mob"]]
+shape = SubResource("CircleShape2D_ubaqv")
+
+[node name="hpBar" type="ProgressBar" parent="." unique_id=1656510494]
+unique_name_in_owner = true
+modulate = Color(1, 0, 0, 1)
+offset_left = -12.0
+offset_top = 13.0
+offset_right = 13.0
+offset_bottom = 17.0
+fill_mode = 1
+show_percentage = false
+
+[node name="RelocateTimer" type="Timer" parent="." unique_id=1914003109]
+unique_name_in_owner = true
+wait_time = 3.0
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1365832648]
+unique_name_in_owner = true
+
+[connection signal="screen_entered" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_entered"]
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]

@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://d1nmf0h6mg3f2"
+path="res://.godot/imported/22 - Dream.ogg-c7b81e108e26304459b10357a2f4bc1b.oggvorbisstr"
+
+[deps]
+
+source_file="res://Sounds/music/22 - Dream.ogg"
+dest_files=["res://.godot/imported/22 - Dream.ogg-c7b81e108e26304459b10357a2f4bc1b.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

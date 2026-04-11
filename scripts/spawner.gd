@@ -9,7 +9,8 @@ extends Marker2D
 @export var max_distance_from: float = 1920
 @export var to_spawn: PackedScene
 
-
+var  off_screen_time: float = 0.0
+const OFF_SCREEN_LIMIT: float = 3.0
 
 
 
@@ -26,7 +27,7 @@ func _process(delta: float) -> void:
 func _on_spawn_timer_timeout() -> void:
 	
 	if main_scene.get_tree().get_nodes_in_group("mob").size() < number_of_mobs:
-		print("spawning")
+		#print("spawning")
 		var mob = to_spawn.instantiate()
 		path_follow_2d.progress += randf_range(50,5000)
 		var spawn = path_follow_2d.global_position

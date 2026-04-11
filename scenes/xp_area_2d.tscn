@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://6lhl45e8vywu"]
+
+[ext_resource type="Script" uid="uid://dkbjf2xoldx62" path="res://scripts/xp_area_2d.gd" id="1_h2837"]
+[ext_resource type="Texture2D" uid="uid://dxa7sto8xefrg" path="res://sprites/8px_circle.png" id="2_fiukj"]
+[ext_resource type="AudioStream" uid="uid://cimyymtssguuv" path="res://Sounds/sfx/Coin.wav" id="3_ej84f"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_vm7ot"]
+radius = 4.1231055
+
+[node name="XPArea2D" type="Area2D" unique_id=1756113278 groups=["pickups"]]
+modulate = Color(1, 1, 0, 1)
+texture_filter = 1
+scale = Vector2(2, 2)
+script = ExtResource("1_h2837")
+xp = 10
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=515863233]
+texture = ExtResource("2_fiukj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1187062876]
+shape = SubResource("CircleShape2D_vm7ot")
+
+[node name="PickUpAudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=723814622]
+unique_name_in_owner = true
+stream = ExtResource("3_ej84f")
+pitch_scale = 0.78
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

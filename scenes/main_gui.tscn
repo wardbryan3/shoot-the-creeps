@@ -1,0 +1,121 @@
+[gd_scene format=3 uid="uid://bpha0jja3lnet"]
+
+[ext_resource type="PackedScene" uid="uid://c1xj3twi0bi07" path="res://scenes/countdown_timer.tscn" id="1_cv0rn"]
+[ext_resource type="Script" uid="uid://dr6dfhjhqmxwf" path="res://scripts/main_gui.gd" id="1_end8e"]
+[ext_resource type="Texture2D" uid="uid://cgxg0kp61a58p" path="res://sprites/UI/BackgroundIron2.png" id="2_13lpe"]
+[ext_resource type="Texture2D" uid="uid://bpqfdf7qvukyh" path="res://sprites/UI/ProgressHealth.png" id="3_ds6ch"]
+[ext_resource type="Texture2D" uid="uid://bkgtr4fbt0k0i" path="res://sprites/UI/ProgressGreen.png" id="4_ds6ch"]
+
+[node name="CanvasLayer" type="CanvasLayer" unique_id=843423361]
+script = ExtResource("1_end8e")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=61992162]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 32
+
+[node name="CountdownTimer" parent="MarginContainer" unique_id=261355203 instance=ExtResource("1_cv0rn")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+
+[node name="CenterContainer" type="CenterContainer" parent="MarginContainer" unique_id=1419585444]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/CenterContainer" unique_id=926380908]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/CenterContainer/VBoxContainer" unique_id=962104535]
+process_mode = 3
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Button" type="Button" parent="MarginContainer/CenterContainer/VBoxContainer/HBoxContainer" unique_id=544477555]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 64
+text = "Upgrade"
+
+[node name="Button2" type="Button" parent="MarginContainer/CenterContainer/VBoxContainer/HBoxContainer" unique_id=929760514]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 64
+text = "Upgrade"
+
+[node name="Button3" type="Button" parent="MarginContainer/CenterContainer/VBoxContainer/HBoxContainer" unique_id=933511204]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 64
+text = "Upgrade"
+
+[node name="AbilitiyDescriptionLabel" type="Label" parent="MarginContainer/CenterContainer/VBoxContainer" unique_id=1827073423]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+autowrap_mode = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=753738968]
+layout_mode = 2
+
+[node name="Control" type="Control" parent="." unique_id=18012369]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -2.0
+offset_bottom = -2.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 3
+
+[node name="HealthProgressBar" type="TextureProgressBar" parent="." unique_id=1516974719]
+unique_name_in_owner = true
+texture_filter = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 59.0
+offset_top = -50.0
+offset_right = 91.0
+offset_bottom = -18.0
+grow_vertical = 0
+rotation = -1.5707964
+scale = Vector2(8, 8)
+value = 50.0
+texture_under = ExtResource("2_13lpe")
+texture_progress = ExtResource("3_ds6ch")
+texture_progress_offset = Vector2(5, 5)
+
+[node name="ExpProgressBar" type="TextureProgressBar" parent="." unique_id=1752168243]
+unique_name_in_owner = true
+texture_filter = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -334.0
+offset_top = -56.0
+offset_right = -302.0
+offset_bottom = -24.0
+grow_horizontal = 0
+grow_vertical = 0
+rotation = -1.5707964
+scale = Vector2(8, 8)
+value = 100.0
+texture_under = ExtResource("2_13lpe")
+texture_progress = ExtResource("4_ds6ch")
+texture_progress_offset = Vector2(5, 5)

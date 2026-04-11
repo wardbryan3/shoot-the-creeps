@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://caycli5fn1q64"]
+
+[ext_resource type="Script" uid="uid://bsxte18of8hem" path="res://scripts/stats_component.gd" id="1_ppo5b"]
+[ext_resource type="Texture2D" uid="uid://c6wldcbmxim6" path="res://icon.svg" id="2_nghy5"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ssv0e"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_tcecv"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_nghy5")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=441701865]
+
+[node name="StatsComponent" type="Node" parent="." unique_id=689616571]
+script = ExtResource("1_ppo5b")
+max_health = 10.0
+current_health = 10.0
+base_speed = 250.0
+base_attack = 1.0
+base_defense = 1.0
+metadata/_custom_type_script = "uid://bsxte18of8hem"
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1962476296]
+
+[node name="hpBar" type="ProgressBar" parent="." unique_id=1631171216]
+offset_left = -10.0
+offset_top = 10.0
+offset_right = 10.0
+offset_bottom = 14.0
+show_percentage = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1527040460]
+shape = SubResource("CircleShape2D_ssv0e")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=93985164]
+scale = Vector2(0.111328125, 0.111328125)
+sprite_frames = SubResource("SpriteFrames_tcecv")
