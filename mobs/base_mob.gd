@@ -1,28 +1,41 @@
 # base_mob.gd
 extends CharacterBody2D
+
 class_name BaseMob
 
 @onready var hp_bar: ProgressBar = %hpBar
-@onready var stats: StatsComponent = $StatsComponent
+@onready var animated_sprite_2d: AnimatedSprite2D = %AnimatedSprite2D
 
-@export_category("Movement")
-@export var speed: float = 120.0
+@export var stats: StatsComponent
+
+@export_category("Projectile")
+@export var projectile_scene: PackedScene
+
 
 @export_category("XP")
 @export var xp_scene: PackedScene
+@export var xp_dropped: int
+
+var can_shoot: bool = true
+var shoot_timer: float = 0.0
 
 var player: Node2D
 var damage_cooldown: float = 0.0
+var knockback_remaining: float = 0.0
 
 # Off-screen repositioning
 var off_screen_timer: SceneTreeTimer = null
 var startup_timer: SceneTreeTimer = null
 var has_ever_been_on_screen: bool = false
-const OFF_SCREEN_LIMIT: float = 3.0
+const OFF_SCREEN_LIMIT: float = 1.0
 
 func _ready():
-	player = get_tree().get_first_node_in_group("player")
+	# Play default animation
+	animated_sprite_2d.play("default")
+	# Make sure each mob has it's own stats 
+	stats = stats.duplicate(true)
 	
+	player = get_tree().get_first_node_in_group("player")
 	# Setup stats component connections
 	if stats:
 		stats.health_changed.connect(_on_health_changed)
@@ -40,21 +53,58 @@ func _ready():
 
 func _physics_process(delta):
 	damage_cooldown -= delta
+	shoot_timer -= delta
+	
+	if knockback_remaining > 0:
+		print("knockback")
+		knockback_remaining -= delta
+		move_and_collide(velocity * delta)
+		return
+	
+	if shoot_timer <= 0:
+		can_shoot = true
+	
 	
 	if not player:
 		return
 	
 	var direction = (player.global_position - global_position).normalized()
-	velocity = direction * speed
-	if move_and_slide():
-		for i in get_slide_collision_count():
-			var collision = get_slide_collision(i)
-			if collision.get_collider().name == "Player":
-				collide_damage(collision.get_collider())
+	velocity = direction * stats.get_speed()
+	var collision = move_and_collide(velocity * delta)
+	if collision:
+		if collision.get_collider().name == "Player":
+			collide_damage(collision.get_collider())
+			# Bounce back immediately
+			velocity = velocity.bounce(collision.get_normal()) * 2
+			knockback_remaining = 0.1
+			# Optionally add a short cooldown before next movement
+			await get_tree().create_timer(0.1).timeout
+				
+	if can_shoot and projectile_scene:
+		var dist_to_player = global_position.distance_to(player.global_position)
+		if dist_to_player <= stats.base_attack_range:
+			shoot_at_player()
 
 func collide_damage(target):
-	var damage = stats.get_attack_damage()
-	target.take_damage(damage)
+	if damage_cooldown <= 0:
+		var damage = stats.get_attack_damage()
+		target.take_damage(damage)
+		
+		damage_cooldown = stats.get_attack_cooldown()
+
+func shoot_at_player():
+	if not player or not projectile_scene:
+		return
+	
+	var projectile = projectile_scene.instantiate()
+	projectile.global_position = global_position
+	projectile.direction = (player.global_position - global_position).normalized()
+	projectile.damage = stats.get_attack_damage()
+	
+	get_parent().add_child(projectile)
+	
+	can_shoot = false
+	shoot_timer = stats.get_attack_cooldown()
 
 func take_damage(amount: float):
 	if stats:
@@ -68,6 +118,8 @@ func _on_death():
 	if xp_scene:
 		var xp_drop = xp_scene.instantiate()
 		xp_drop.global_position = global_position
+		xp_drop.xp = xp_dropped
+		xp_drop.modulate = Color(xp_dropped/100,1,0)
 		get_parent().add_child(xp_drop)
 	queue_free()
 
@@ -102,7 +154,7 @@ func reposition():
 		player = get_tree().get_first_node_in_group("player")
 	if player:
 		var angle = randf_range(0, TAU)
-		var distance = randf_range(400, 900)
+		var distance = 1100
 		global_position = player.global_position + Vector2(cos(angle), sin(angle)) * distance
 		velocity = Vector2.ZERO
 		

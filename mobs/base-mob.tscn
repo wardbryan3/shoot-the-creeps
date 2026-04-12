@@ -1,35 +1,65 @@
 [gd_scene format=3 uid="uid://caycli5fn1q64"]
 
+[ext_resource type="Script" uid="uid://c4oanusprmtxa" path="res://mobs/base_mob.gd" id="1_nghy5"]
 [ext_resource type="Script" uid="uid://bsxte18of8hem" path="res://scripts/stats_component.gd" id="1_ppo5b"]
-[ext_resource type="Texture2D" uid="uid://c6wldcbmxim6" path="res://icon.svg" id="2_nghy5"]
+[ext_resource type="PackedScene" uid="uid://6lhl45e8vywu" path="res://scenes/xp_area_2d.tscn" id="2_o2h4h"]
+[ext_resource type="Texture2D" uid="uid://3vs6ddfb8jgq" path="res://sprites/mobs/Eye.png" id="4_o2h4h"]
+
+[sub_resource type="Resource" id="Resource_nghy5"]
+script = ExtResource("1_ppo5b")
+base_speed = 100.0
+base_attack_speed = 0.1
+metadata/_custom_type_script = "uid://bsxte18of8hem"
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ssv0e"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_22dqr"]
+atlas = ExtResource("4_o2h4h")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i7sr6"]
+atlas = ExtResource("4_o2h4h")
+region = Rect2(0, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8wvsp"]
+atlas = ExtResource("4_o2h4h")
+region = Rect2(0, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jgj2j"]
+atlas = ExtResource("4_o2h4h")
+region = Rect2(0, 48, 16, 16)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_tcecv"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("2_nghy5")
+"texture": SubResource("AtlasTexture_22dqr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i7sr6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8wvsp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jgj2j")
 }],
 "loop": true,
 "name": &"default",
 "speed": 5.0
 }]
 
-[node name="CharacterBody2D" type="CharacterBody2D" unique_id=441701865]
-
-[node name="StatsComponent" type="Node" parent="." unique_id=689616571]
-script = ExtResource("1_ppo5b")
-max_health = 10.0
-current_health = 10.0
-base_speed = 250.0
-base_attack = 1.0
-base_defense = 1.0
-metadata/_custom_type_script = "uid://bsxte18of8hem"
+[node name="Mob" type="CharacterBody2D" unique_id=441701865 groups=["mob"]]
+script = ExtResource("1_nghy5")
+stats = SubResource("Resource_nghy5")
+xp_scene = ExtResource("2_o2h4h")
+xp_dropped = 1
 
 [node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1962476296]
 
 [node name="hpBar" type="ProgressBar" parent="." unique_id=1631171216]
+unique_name_in_owner = true
+modulate = Color(1, 0, 0, 1)
 offset_left = -10.0
 offset_top = 10.0
 offset_right = 10.0
@@ -40,5 +70,6 @@ show_percentage = false
 shape = SubResource("CircleShape2D_ssv0e")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=93985164]
-scale = Vector2(0.111328125, 0.111328125)
+unique_name_in_owner = true
+texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_tcecv")

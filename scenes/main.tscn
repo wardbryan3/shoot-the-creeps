@@ -41,7 +41,6 @@ stretch_mode = 1
 
 [node name="Player" parent="." unique_id=528135865 instance=ExtResource("1_o5qli")]
 unique_name_in_owner = true
-show_attack_cone = false
 
 [node name="BackgroundAudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=616998425]
 process_mode = 3

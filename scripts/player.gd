@@ -5,11 +5,11 @@ extends CharacterBody2D
 @onready var attack_timer: Timer = $AttackTimer
 @onready var needed_xp: int = 10
 @onready var current_xp: int = 0
-@onready var stats: StatsComponent = $StatsComponent
+
 @onready var attack_animation: AnimatedSprite2D = %AttackAnimation
 
 @onready var current_level: int = 1
-
+@export var stats: StatsComponent 
 @export_category("Debug")
 @export var show_attack_cone := true
 @export var cone_color := Color(1, 0, 0, 0.3)   # semi-transparent red
@@ -118,7 +118,6 @@ func attack1():
 	
 	
 	var mobs = get_tree().get_nodes_in_group("mob")
-	var best_distance = INF
 	
 	for mob in mobs:
 		if not is_instance_valid(mob):
@@ -132,17 +131,14 @@ func attack1():
 		var direction_to_mob = to_mob.normalized()
 		var dot = current_facing.dot(direction_to_mob)
 		if dot >= cone_dot_threshold:
-			# In Front take damage
-			if distance < best_distance:
-				best_distance = distance
-				mob.take_damage(stats.get_attack_damage())
+			mob.take_damage(stats.get_attack_damage())
 	
 func attract_pickups(delta):
 	
 	var pickups = get_tree().get_nodes_in_group("pickups")
 	var distance_and_speed = stats.get_pickup_range()
 	for pickup in pickups:
-		print("pickup in range")
+		#print("pickup in range")
 		if pickup.global_position.distance_to(global_position) <= distance_and_speed:
 			var direction = (global_position - pickup.global_position).normalized()
 			pickup.global_position += direction * distance_and_speed * delta

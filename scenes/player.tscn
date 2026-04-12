@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bdoymcya1qtos" path="res://scripts/player.gd" id="1_y4r1p"]
 [ext_resource type="Texture2D" uid="uid://8vuc3gxs8hnp" path="res://sprites/Ethan/walk_down/Pokemon_HeartGold_Ethan_walk_down_1.png" id="2_d2wvv"]
+[ext_resource type="Script" uid="uid://bsxte18of8hem" path="res://scripts/stats_component.gd" id="2_oprun"]
 [ext_resource type="Texture2D" uid="uid://b1orvqppeh23i" path="res://sprites/Ethan/walk_down/Pokemon_HeartGold_Ethan_walk_down_2.png" id="3_3v2ag"]
 [ext_resource type="Texture2D" uid="uid://cxxo0q5rpkv5s" path="res://sprites/Ethan/walk_down/Pokemon_HeartGold_Ethan_walk_down_3.png" id="4_jej6c"]
 [ext_resource type="Texture2D" uid="uid://caw7qqiv0d5f7" path="res://sprites/Ethan/walk_sideways/Pokemon_HeartGold_Ethan_walk_sideways_1.png" id="5_f1ej7"]
@@ -11,9 +12,14 @@
 [ext_resource type="Texture2D" uid="uid://cqix88ooi4mmw" path="res://sprites/Ethan/walk_up/Pokemon_HeartGold_Ethan_walk_down_2.png" id="9_fulsm"]
 [ext_resource type="Texture2D" uid="uid://dnjf0vawyioxr" path="res://sprites/Ethan/walk_up/Pokemon_HeartGold_Ethan_walk_down_3.png" id="10_4r5pv"]
 [ext_resource type="PackedScene" uid="uid://mc23ca2c840w" path="res://scenes/spawner.tscn" id="11_d2wvv"]
-[ext_resource type="PackedScene" uid="uid://i0wikic74upj" path="res://scenes/stats_component.tscn" id="12_3v2ag"]
 [ext_resource type="AudioStream" uid="uid://bhjrb5i4l60q2" path="res://Sounds/sfx/Whoosh.wav" id="13_jej6c"]
+[ext_resource type="PackedScene" uid="uid://caycli5fn1q64" path="res://mobs/base-mob.tscn" id="13_oprun"]
 [ext_resource type="Texture2D" uid="uid://j3g676rob6d2" path="res://sprites/basic_attack/SpriteSheetArc.png" id="14_f1ej7"]
+
+[sub_resource type="Resource" id="Resource_a8ls1"]
+script = ExtResource("2_oprun")
+base_attack = 100.0
+metadata/_custom_type_script = "uid://bsxte18of8hem"
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_u8vuu"]
 animations = [{
@@ -60,8 +66,8 @@ animations = [{
 "speed": 10.0
 }]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_u8vuu"]
-radius = 13.805799
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_oprun"]
+size = Vector2(8.2, 21.600002)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_oprun"]
 atlas = ExtResource("14_f1ej7")
@@ -118,6 +124,7 @@ texture_filter = 1
 scale = Vector2(5, 5)
 motion_mode = 1
 script = ExtResource("1_y4r1p")
+stats = SubResource("Resource_a8ls1")
 cone_color = Color(1, 0, 0, 0.5764706)
 metadata/_edit_group_ = true
 
@@ -130,20 +137,18 @@ sprite_frames = SubResource("SpriteFrames_u8vuu")
 animation = &"walk_up"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1078870860 groups=["player"]]
-shape = SubResource("CircleShape2D_u8vuu")
+position = Vector2(-0.69999903, -1.6000005)
+scale = Vector2(0.99999976, 0.99999976)
+shape = SubResource("RectangleShape2D_oprun")
 
 [node name="Spawner" parent="." unique_id=1733054426 instance=ExtResource("11_d2wvv")]
 unique_name_in_owner = true
-number_of_mobs = 20
+number_of_mobs = 10
+to_spawn = ExtResource("13_oprun")
 
 [node name="AttackTimer" type="Timer" parent="." unique_id=1534414856]
 wait_time = 0.5
 one_shot = true
-
-[node name="StatsComponent" parent="." unique_id=1865009093 instance=ExtResource("12_3v2ag")]
-unique_name_in_owner = true
-process_mode = 3
-base_pickup_range = 200.0
 
 [node name="AttackAudio" type="AudioStreamPlayer2D" parent="." unique_id=443063244]
 unique_name_in_owner = true

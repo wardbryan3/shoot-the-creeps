@@ -1,12 +1,13 @@
-extends Node
+extends Resource
 class_name StatsComponent
 
 ## Base stats (can be modified by upgrades)
-@export var max_health: float = 250.0
-@export var current_health: float = 250.0
+@export var max_health: float = 100.0
+var current_health: float
 @export var base_speed: float = 300.0
 @export var base_attack: float = 10.0
 @export var base_defense: float = 10.0
+@export var base_attack_speed: float = 1.0
 @export var base_attack_range: float = 350.0  # COLLISION_RADIUS_DISTANCE + range
 @export var base_pickup_range: float = 105.0   # for XP orbs
 
@@ -16,6 +17,9 @@ class_name StatsComponent
 @export var defense_multiplier: float = 1.0
 @export var cooldown_multiplier: float = 1.0  # lower = faster attacks
 
+func _init() -> void:
+	current_health = max_health
+	
 ## Final computed stats (used by player)
 func get_speed() -> float:
 	return base_speed * speed_multiplier
@@ -28,6 +32,9 @@ func get_defense() -> float:
 
 func get_attack_range() -> float:
 	return base_attack_range
+
+func get_attack_cooldown() -> float:
+	return (1.0 / base_attack_speed) * cooldown_multiplier
 
 func get_pickup_range() -> float:
 	return base_pickup_range

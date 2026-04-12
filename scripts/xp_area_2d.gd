@@ -17,8 +17,9 @@ func _process(delta: float) -> void:
 func _on_body_entered(body: Node2D) -> void:
 	if body.name == "Player":
 		pick_up_sfx.play()
+		body.gain_xp(xp)
 		visible = false
 		await pick_up_sfx.finished
 		queue_free()
-		body.gain_xp(xp)
+		
 		

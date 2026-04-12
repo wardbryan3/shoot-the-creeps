@@ -10,14 +10,14 @@ enum StatType { MAX_HEALTH, DAMAGE, SPEED, PICKUP_RANGE, COOLDOWN_REDUCTION }
 
 func apply(player: Node) -> void:
 	print("StatUpgrade.apply called for stat: ", stat)
-	var stats = player.get_node("StatsComponent")  # Your player's stat holder
+	var stats = player.stats  # Your player's stat holder
 	match stat:
 		StatType.MAX_HEALTH:
 			stats.apply_max_health_bonus(flat_increase, percent_increase)
 		StatType.DAMAGE:
-			stats.damage_multiplier += percent_increase
+			stats.apply_damage_bonus(flat_increase, percent_increase)
 		StatType.SPEED:
-			stats.speed_multiplier += percent_increase
+			stats.apply_speed_bonus(flat_increase, percent_increase)
 		StatType.PICKUP_RANGE:
 			stats.base_pickup_range += flat_increase
 		StatType.COOLDOWN_REDUCTION:
